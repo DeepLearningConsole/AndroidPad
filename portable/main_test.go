@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/WD-CHINA/AndroidPad/portable/internal/core"
+	"github.com/DeepLearningConsole/AndroidPad/portable/internal/core"
 )
 
 func sandboxPanel(t *testing.T) *panel {

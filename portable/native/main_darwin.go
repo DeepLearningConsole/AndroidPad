@@ -12,7 +12,7 @@ import (
 	"path/filepath"
 	"sync"
 
-	"github.com/WD-CHINA/AndroidPad/portable/internal/core"
+	"github.com/DeepLearningConsole/AndroidPad/portable/internal/core"
 )
 
 var session struct {

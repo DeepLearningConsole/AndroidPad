@@ -23,7 +23,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/WD-CHINA/AndroidPad/portable/internal/core"
+	"github.com/DeepLearningConsole/AndroidPad/portable/internal/core"
 )
 
 //go:embed web/index.html web/style.css web/app.js

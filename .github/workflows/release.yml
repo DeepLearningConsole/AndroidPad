@@ -1,6 +1,8 @@
 name: Build and release AndroidPad
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
     tags: ['v*']
@@ -58,7 +60,22 @@ jobs:
       - name: Build the portable app
         if: runner.os != 'macOS'
         run: ./portable/build.sh ../dist "${{ matrix.platform }}"
+      - name: Verify portable package locally
+        if: runner.os != 'macOS'
+        run: |
+          version=$(sed -n 's|.*<key>CFBundleShortVersionString</key><string>\([^<]*\)</string>.*|\1|p' Info.plist)
+          prefix="dist/AndroidPad-$version"
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            test -s "$prefix-windows-x64.exe"
+            go version -m "$prefix-windows-x64.exe" | grep -F 'GOOS=windows'
+            go version -m "$prefix-windows-x64.exe" | grep -F 'GOARCH=amd64'
+          else
+            tar -xzOf "$prefix-linux-x86_64.tar.gz" AndroidPad > "$RUNNER_TEMP/AndroidPad"
+            tar -tzf "$prefix-linux-x86_64.tar.gz" | grep -Fx LICENSE
+            file "$RUNNER_TEMP/AndroidPad" | grep -E 'ELF 64-bit.*x86-64'
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name != 'pull_request'
         with:
           name: androidpad-${{ matrix.platform }}
           path: dist/AndroidPad-*
@@ -66,6 +83,7 @@ jobs:
           retention-days: 7
 
   release:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 10

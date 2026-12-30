@@ -23,7 +23,7 @@ All three apps use the same Go manager. macOS links it as a static archive. Wind
 Build on a Mac with Go 1.23+, Xcode command line tools, a macOS SDK and a desktop session. The tests and artwork generator run on the host architecture. The final app targets Apple silicon even on Intel runners. The test runner uses temporary homes, local fixture archives and simulated devices. Opening the actual app uses your normal SDK and AVDs.
 
 ```sh
-git clone https://github.com/WD-CHINA/AndroidPad.git
+git clone https://github.com/DeepLearningConsole/AndroidPad.git
 cd AndroidPad
 ./tests/run.sh
 ./build.sh
